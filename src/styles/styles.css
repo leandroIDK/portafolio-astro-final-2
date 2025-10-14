@@ -1,0 +1,1167 @@
+/* Variables CSS para tema galáctico */
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #1a1a2e;
+  --bg-card: #16213e;
+  --text-primary: #ffffff;
+  --text-secondary: #b8c5d6;
+  --text-muted: #8892b0;
+  --accent-primary: #64ffda;
+  --accent-secondary: #7c3aed;
+  --border-color: #233554;
+  --shadow-glow: rgba(100, 255, 218, 0.1);
+}
+
+/* Reset y base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Fondo de estrellas animado */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(2px 2px at 20px 30px, var(--accent-primary), transparent),
+    radial-gradient(2px 2px at 40px 70px, var(--accent-secondary), transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 80px, var(--accent-primary), transparent),
+    radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+/* Layout principal */
+.portfolio-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Navbar vertical */
+.vertical-navbar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 256px;
+  height: 100vh;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  z-index: 50;
+}
+
+.nav-content {
+  padding: 24px;
+}
+
+.nav-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav-item {
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background: rgba(100, 255, 218, 0.1);
+  color: var(--accent-primary);
+}
+
+.nav-item.active {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  box-shadow: 0 4px 12px var(--shadow-glow);
+}
+
+/* Contenido principal */
+.main-content {
+  margin-left: 256px;
+  padding: 32px;
+  width: calc(100% - 256px);
+}
+
+.section {
+  display: none;
+  min-height: 100vh;
+  padding: 64px 0;
+}
+
+.section.active {
+  display: block;
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 48px;
+  color: var(--text-primary);
+}
+
+
+
+.hero-title {
+  font-size: 72px;
+  font-weight: bold;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+.accent-text {
+  color: var(--accent-primary);
+  text-shadow: 0 0 20px var(--accent-primary);
+}
+
+.hero-description {
+  font-size: 20px;
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-primary,
+.btn-outline {
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  background: rgba(100, 255, 218, 0.8);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-primary);
+  border: 2px solid var(--accent-primary);
+}
+
+.btn-outline:hover {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+/* Sección Sobre Mí */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-paragraph {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.about-image {
+  display: flex;
+  justify-content: center;
+}
+
+.image-container {
+  position: relative;
+}
+
+.profile-image {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 4px solid rgba(100, 255, 218, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  animation: float 6s ease-in-out infinite;
+}
+
+.decoration-dot {
+  position: absolute;
+  border-radius: 50%;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.dot-1 {
+  width: 32px;
+  height: 32px;
+  background: var(--accent-primary);
+  top: -16px;
+  right: -16px;
+}
+
+.dot-2 {
+  width: 24px;
+  height: 24px;
+  background: var(--accent-secondary);
+  bottom: -16px;
+  left: -16px;
+  animation-delay: 1s;
+}
+
+/* Sección Proyectos */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(100, 255, 218, 0.5);
+  box-shadow: 0 10px 30px var(--shadow-glow);
+  transform: translateY(-5px);
+}
+
+.project-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.05);
+}
+
+.project-content {
+  padding: 24px;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.project-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.project-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-status.completed {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.project-status.development {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+}
+
+.project-description {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tech-badge {
+  padding: 4px 12px;
+  background: rgba(100, 255, 218, 0.1);
+  color: var(--accent-primary);
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.project-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--accent-primary);
+  border: 2px solid var(--accent-primary);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.project-btn:hover {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+/* Sección Habilidades */
+.skills-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.skill-item {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.skill-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skill-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-primary);
+}
+
+.skill-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.skill-percentage {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent-primary);
+}
+
+.skill-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: 6px;
+  transition: width 1s ease-in-out;
+  animation: progressGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes progressGlow {
+  0% {
+    box-shadow: 0 0 5px var(--accent-primary);
+  }
+  100% {
+    box-shadow: 0 0 20px var(--accent-primary);
+  }
+}
+
+/* Sección Contacto */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.contact-intro {
+  margin-bottom: 32px;
+}
+
+.contact-subtitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.contact-description {
+  font-size: 18px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: border-color 0.3s ease;
+}
+
+.contact-item:hover {
+  border-color: rgba(100, 255, 218, 0.5);
+}
+
+.contact-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-primary);
+}
+
+.contact-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.contact-value {
+  color: var(--text-secondary);
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+
+.social-btn {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 2px solid var(--accent-primary);
+  border-radius: 8px;
+  color: var(--accent-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-btn:hover {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+/* Formulario de contacto */
+.contact-form-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.form-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.form-description {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-input,
+.form-textarea {
+  padding: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(100, 255, 218, 0.1);
+}
+
+.form-textarea {
+  resize: none;
+  font-family: inherit;
+}
+
+.form-submit {
+  padding: 12px;
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-submit:hover {
+  background: rgba(100, 255, 218, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Animaciones */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .vertical-navbar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 16px;
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/*
+================================================================
+ANIMACIÓN DE INICIO CORREGIDA (VERSIÓN FINAL)
+================================================================
+*/
+
+/* 1. CORREGIMOS .hero-content para que incluya TODO lo necesario */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 80vh;
+    /* Eliminamos la animación 'float' de aquí para evitar conflictos */
+    animation: none; 
+    /* Y añadimos la perspectiva para el escenario 3D */
+    perspective: 1000px;
+}
+
+/* 2. Aplicamos la rotación 3D y la animación 'float' al nuevo contenedor */
+.hero-text-container {
+    text-align: left;
+    transform: rotateY(-20deg) rotateX(5deg);
+    transform-style: preserve-3d;
+    /* MOVEMOS tu animación 'float' aquí para que no se pierda */
+    animation: float 6s ease-in-out infinite;
+}
+
+/* 3. Estilos para el título dentro del contenedor 3D */
+.hero-text-container .hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* 4. Preparamos los elementos que se van a animar. */
+.reveal-skew {
+    opacity: 0;
+    animation: slideInSkew 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* 5. Definimos la animación de entrada */
+@keyframes slideInSkew {
+    from {
+        opacity: 0;
+        transform: translateX(-100%) rotateY(20deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0);
+    }
+}
+
+/* 6. Aplicamos el retraso escalonado a cada línea. */
+.hero-text-container .hero-title span:nth-child(1) {
+    animation-delay: 0.2s;
+}
+.hero-text-container .hero-title span:nth-child(2) {
+    animation-delay: 0.4s;
+}
+.hero-text-container .hero-description {
+    animation-delay: 0.6s;
+}
+.hero-text-container .hero-buttons {
+    animation-delay: 0.8s;
+}
+
+
+
+/*
+================================================================
+ANIMACIÓN DE INICIO CORREGIDA (VERSIÓN FINAL)
+================================================================
+*/
+
+/* 1. REGLA .hero-content UNIFICADA Y CORREGIDA */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 80vh;
+    /* Eliminamos la animación 'float' de aquí para evitar conflictos */
+    animation: none; 
+    /* Y añadimos la perspectiva para el escenario 3D */
+    perspective: 1000px;
+}
+
+/* 2. Aplicamos la rotación 3D y la animación 'float' al nuevo contenedor */
+.hero-text-container {
+    text-align: left;
+    transform: rotateY(-20deg) rotateX(5deg);
+    transform-style: preserve-d;
+    /* MOVEMOS tu animación 'float' aquí para que no se pierda */
+    animation: float 6s ease-in-out infinite;
+}
+
+/* 3. Estilos para el título dentro del contenedor 3D */
+.hero-text-container .hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* 4. Preparamos los elementos que se van a animar. */
+.reveal-skew {
+    opacity: 0;
+    animation: slideInSkew 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* 5. Definimos la animación de entrada */
+@keyframes slideInSkew {
+    from {
+        opacity: 0;
+        transform: translateX(-100%) rotateY(20deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0);
+    }
+}
+
+/* 6. Aplicamos el retraso escalonado a cada línea. */
+.hero-text-container .hero-title span:nth-child(1) {
+    animation-delay: 0.2s;
+}
+.hero-text-container .hero-title span:nth-child(2) {
+    animation-delay: 0.4s;
+}
+.hero-text-container .hero-description {
+    animation-delay: 0.6s;
+}
+.hero-text-container .hero-buttons {
+    animation-delay: 0.8s;
+}
+
+/*
+================================================================
+ANIMACIÓN DE TEXTO DESLIZANTE PARA BOTONES (VERSIÓN FINAL CORREGIDA)
+================================================================
+*/
+
+/* 1. Preparamos el botón */
+.btn-animado {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* 2. Al pasar el cursor, anulamos la animación de 'elevar' y ocultamos el texto */
+.btn-animado:hover {
+    transform: none !important; 
+    color: transparent !important;
+    /* ELIMINAMOS EL RETRASO para evitar el 'salto' inicial */
+    transition: color 0s; 
+}
+
+/* 3. Creamos el texto animado a partir del atributo data-text */
+.btn-animado::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease-out;
+}
+
+/* 4. Asignamos el color correcto al texto animado de cada tipo de botón */
+.btn-primary.btn-animado::before {
+    color: var(--bg-primary); /* Texto oscuro para el botón primario */
+}
+
+/* 5. ¡CORRECCIÓN CLAVE! Ahora el texto de 'Contactar' se pondrá oscuro en el hover para que contraste */
+.btn-outline.btn-animado::before {
+    color: var(--accent-primary); /* Color inicial del texto */
+}
+.btn-outline.btn-animado:hover::before {
+    color: var(--bg-primary); /* Color del texto CUANDO el cursor está encima */
+}
+
+/* 6. Activamos la animación de deslizamiento */
+.btn-animado:hover::before {
+    animation: mover-derecha 3s linear infinite;
+}
+
+/* 7. Definimos el movimiento */
+@keyframes mover-derecha {
+    0%   { transform: translateX(-15%); }
+    50%  { transform: translateX(15%); }
+    100% { transform: translateX(-15%); }
+}
+
+/*
+============================================
+ANIMACIÓN DE SALTO PARA BOTÓN DE PROYECTOS
+============================================
+*/
+
+/* 1. Definimos la animación de "salto" */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0); /* Estado normal (sin moverse) */
+  }
+  40% {
+    transform: translateY(-20px); /* Salto hacia arriba */
+  }
+  60% {
+    transform: translateY(-10px); /* Pequeño rebote */
+  }
+}
+
+/* 2. Aplicamos la animación al botón de proyectos */
+.btn-primary.btn-animado {
+  /* Le decimos que la animación se llama 'bounce' */
+  animation-name: bounce;
+  /* Durará 2 segundos cada vez que se ejecute */
+  animation-duration: 2s;
+  /* Se repetirá infinitamente */
+  animation-iteration-count: infinite;
+  /* Empezará 5 SEGUNDOS después de que la página cargue */
+  animation-delay: 5s; 
+}
+
+
+/*
+============================================
+NUEVOS ESTILOS PARA LA SECCIÓN "SOBRE MÍ"
+============================================
+*/
+
+/* Contenedor principal de la sección */
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Divide la sección en 1/3 para la imagen y 2/3 para el texto */
+    gap: 48px;
+    align-items: flex-start; /* Alinea los items al inicio */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-left, .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Ajustes a tu imagen de perfil */
+.about-image {
+    width: 100%;
+}
+.profile-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4; /* Mantiene la proporción de la imagen */
+}
+
+/* Títulos */
+.about-right .section-title {
+    text-align: left; /* Alinea el título a la izquierda */
+    margin-bottom: 16px;
+}
+.subsection-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent-primary);
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+/* Párrafo de misión (la frase potente) */
+.about-mission {
+    font-size: 20px;
+    font-style: italic;
+    color: var(--text-secondary);
+    border-left: 3px solid var(--accent-primary);
+    padding-left: 16px;
+}
+
+.about-description {
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Línea de Tiempo */
+.timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.timeline-year {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.timeline-content h4 {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.timeline-content p {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+/* --- Responsive para la nueva sección --- */
+@media (max-width: 900px) {
+    .about-container {
+        grid-template-columns: 1fr; /* Pone una columna encima de la otra en pantallas pequeñas */
+    }
+
+    .about-right .section-title {
+        text-align: center; /* Centra el título en móvil */
+    }
+}
+
+
+/*
+============================================
+PANTALLA DE CARGA CON ANIMACIÓN ESPACIAL
+============================================
+*/
+
+/* 1. La pantalla completa que cubre todo */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-primary); /* Mismo fondo que tu web */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Para que esté por encima de todo */
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease-out, visibility 0.8s ease-out; /* Animación de salida */
+}
+
+/* Clase que usará JavaScript para ocultar la pantalla */
+#loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 2. El contenedor de la animación */
+.loader-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+/* 3. El planeta central */
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: var(--accent-secondary); /* Color morado de tu paleta */
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--accent-secondary);
+}
+
+/* 4. Las órbitas y los satélites */
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    animation: rotate 10s linear infinite;
+}
+
+.orbit-1 {
+    width: 120px;
+    height: 120px;
+    margin-left: -60px; /* Mitad del width */
+    margin-top: -60px; /* Mitad del height */
+}
+
+.orbit-2 {
+    width: 150px;
+    height: 150px;
+    margin-left: -75px; /* Mitad del width */
+    margin-top: -75px; /* Mitad del height */
+    animation-duration: 7s; /* Velocidad diferente */
+    animation-direction: reverse; /* Dirección opuesta */
+}
+
+/* Creamos los satélites usando pseudo-elementos */
+.orbit::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 10px;
+    height: 10px;
+    background: var(--accent-primary); /* Color celeste de tu paleta */
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-primary);
+}
+
+/* 5. El texto de carga con animación de pulso */
+.loading-text {
+    margin-top: 30px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* 6. Las animaciones en @keyframes */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/*
+============================================
+LLUVIA DE METEORITOS PARA PANTALLA DE CARGA
+============================================
+*/
+
+.meteor-shower {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Oculta los meteoritos fuera de la pantalla */
+}
+
+.meteor {
+    position: absolute;
+    top: 50%; /* Empiezan desde diferentes alturas */
+    left: 50%;
+    width: 2px; /* Ancho del meteorito */
+    height: 2px; /* Alto del meteorito */
+    background: var(--accent-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px var(--accent-primary);
+    animation: meteor-fall 5s linear infinite;
+}
+
+/* Hacemos que la "cola" del meteorito sea un pseudo-elemento */
+.meteor::before {
+    content: '';
+    position: absolute;
+    width: 200px; /* Largo de la cola */
+    height: 1px; /* Grosor de la cola */
+    background: linear-gradient(to left, var(--accent-primary), transparent);
+    transform: translateY(-50%) translateX(50%); /* Ajusta la posición de la cola */
+}
+
+/* Animación de la caída en diagonal */
+@keyframes meteor-fall {
+    0% {
+        transform: translate(-200px, -200px); /* Empieza fuera, arriba a la izquierda */
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(100vw + 200px), calc(100vh + 200px)); /* Termina fuera, abajo a la derecha */
+        opacity: 0;
+    }
+}
+
+/* ¡La clave de la aleatoriedad! Asignamos un retraso y posición diferente a cada meteorito */
+.meteor:nth-child(1) { top: 10%; left: 40%; animation-delay: 0s; animation-duration: 4.5s; }
+.meteor:nth-child(2) { top: 30%; left: 80%; animation-delay: -1.2s; animation-duration: 5.2s; }
+.meteor:nth-child(3) { top: 80%; left: 20%; animation-delay: -3.8s; animation-duration: 3.8s; }
+.meteor:nth-child(4) { top: 50%; left: 50%; animation-delay: -2.5s; animation-duration: 4.2s; }
+.meteor:nth-child(5) { top: 0%; left: 60%; animation-delay: -0.5s; animation-duration: 6s; }
+.meteor:nth-child(6) { top: 90%; left: 90%; animation-delay: -4.1s; animation-duration: 5.5s; }
+.meteor:nth-child(7) { top: 10%; left: 10%; animation-delay: -2.2s; animation-duration: 3.5s; }
+.meteor:nth-child(8) { top: 60%; left: 0%; animation-delay: -1.8s; animation-duration: 4.8s; }
+.meteor:nth-child(9) { top: 70%; left: 70%; animation-delay: -3.1s; animation-duration: 5.8s; }
+.meteor:nth-child(10) { top: 40%; left: 30%; animation-delay: -0.2s; animation-duration: 3.2s; }
