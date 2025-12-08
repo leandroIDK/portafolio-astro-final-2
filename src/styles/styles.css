@@ -1237,3 +1237,91 @@ LLUVIA DE METEORITOS PARA PANTALLA DE CARGA
     color: var(--text-muted);
     margin-top: 20px;
 }
+/* =========================================
+   NUEVOS ESTILOS HORIZONTALES PARA PROYECTOS
+   ========================================= */
+/* --- CORRECCIONES FINALES DEL CARRUSEL --- */
+
+/* 1. Asegurar tamaño del contenedor */
+.projects-content-horizontal {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 2. Definir tamaño fijo de las tarjetas */
+.swiper-slide {
+    width: 300px !important;
+    height: 480px !important;
+    background-position: center;
+    background-size: cover;
+    flex-shrink: 0 !important;
+    
+    /* Efecto inicial (antes de que JS cargue) */
+    /* Cambiamos opacity a 1 para que al menos se vean si falla el JS */
+    opacity: 1; 
+    transition: all 0.3s ease;
+}
+
+/* El JS le pondrá esta clase a la tarjeta activa */
+.swiper-slide-active {
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+/* Las tarjetas NO activas se ponen borrosas por CSS solo si el swiper se inició */
+.swiper-slide-prev, 
+.swiper-slide-next {
+    opacity: 0.5;
+    filter: blur(2px);
+}
+
+/* 3. Asegurar imágenes */
+.project-image-container {
+    width: 100%;
+    height: 200px !important;
+    overflow: hidden;
+}
+
+.project-image-container img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+/* --- AUMENTAR TAMAÑO DEL CARRUSEL --- */
+
+/* 1. Tarjetas más grandes */
+.swiper-slide {
+    width: 450px !important;  /* Antes era 300px. Cámbialo a 400px o 500px si quieres */
+    height: 600px !important; /* Antes era 480px. Más alto para que quepa todo */
+    flex-shrink: 0 !important;
+    
+    background-position: center;
+    background-size: cover;
+    opacity: 1; 
+    transition: all 0.3s ease;
+}
+
+/* 2. Imágenes más altas para que luzcan */
+.project-image-container {
+    width: 100%;
+    height: 300px !important; /* Antes era 200px. Ahora la imagen es más protagonista */
+    overflow: hidden;
+}
+
+/* 3. Ajuste de texto para el nuevo tamaño */
+.project-info-h {
+    padding: 30px; /* Más espacio interno */
+    gap: 15px;
+}
+
+.project-title {
+    font-size: 1.8rem; /* Título más grande */
+}
+
+.project-description {
+    font-size: 1.1rem; /* Texto más legible */
+}

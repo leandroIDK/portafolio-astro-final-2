@@ -1,83 +1,92 @@
+/* public/script.js - VERSIÓN ROBUSTA */
+
+// --- 1. Lógica de Navegación ---
 function showSection(sectionId) {
-  // Ocultar todas las secciones
-  const sections = document.querySelectorAll(".section")
-  sections.forEach((section) => {
-    section.classList.remove("active")
-  })
+    const sections = document.querySelectorAll(".section");
+    sections.forEach((section) => section.classList.remove("active"));
 
-  // Remover clase active de todos los nav items
-  const navItems = document.querySelectorAll(".nav-item")
-  navItems.forEach((item) => {
-    item.classList.remove("active")
-  })
+    const navItems = document.querySelectorAll(".nav-item");
+    navItems.forEach((item) => item.classList.remove("active"));
 
-  // Mostrar la sección seleccionada
-  const targetSection = document.getElementById(sectionId)
-  if (targetSection) {
-    targetSection.classList.add("active")
-  }
+    const targetSection = document.getElementById(sectionId);
+    if (targetSection) targetSection.classList.add("active");
 
-  // Activar el nav item correspondiente
-  const activeNavItem = document.querySelector(`[onclick="showSection('${sectionId}')"]`)
-  if (activeNavItem) {
-    activeNavItem.classList.add("active")
-  }
+    const activeNavItem = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+    if (activeNavItem) activeNavItem.classList.add("active");
 
-  if (sectionId === "habilidades") {
-    setTimeout(() => {
-      const progressBars = document.querySelectorAll(".skill-progress")
-      progressBars.forEach((bar) => {
-        const width = bar.style.width
-        bar.style.width = "0%"
+    if (sectionId === "habilidades") {
         setTimeout(() => {
-          bar.style.width = width
-        }, 100)
-      })
-    }, 100)
-  }
+            document.querySelectorAll(".skill-progress").forEach((bar) => {
+                const width = bar.style.width;
+                bar.style.width = "0%";
+                setTimeout(() => { bar.style.width = width; }, 100);
+            });
+        }, 100);
+    }
 }
 
-// Inicialización cuando se carga la página
+// --- 2. Función para Iniciar Swiper (CON REINTENTO) ---
+function initSwiper() {
+    // Si la librería Swiper aún no cargó, esperamos 100ms y probamos de nuevo
+    if (typeof Swiper === 'undefined') {
+        console.log("⏳ Esperando a Swiper...");
+        setTimeout(initSwiper, 100);
+        return;
+    }
+
+    // Si ya existe una instancia, no la creamos de nuevo
+    if (document.querySelector(".mySwiper").swiper) return;
+
+    // Configuración del Carrusel
+    new Swiper(".mySwiper", {
+        effect: "coverflow",
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: "auto",
+        initialSlide: 1, 
+        loop: true,
+        
+        coverflowEffect: {
+            rotate: 0,
+            stretch: 0,
+            depth: 100,
+            modifier: 2.5,
+            slideShadows: true,
+        },
+        
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+    });
+    console.log("✅ Swiper iniciado correctamente!");
+}
+
+// --- 3. Inicialización General ---
 document.addEventListener("DOMContentLoaded", () => {
-  // Inicializar iconos de Lucide
-  const lucide = window.lucide // Declare the lucide variable
-  if (typeof lucide !== "undefined") {
-    lucide.createIcons()
-  }
-})
+    // Iconos
+    if (typeof window.lucide !== "undefined") window.lucide.createIcons();
 
-document.addEventListener("submit", (e) => {
-  if (e.target.classList.contains("contact-form")) {
-    e.preventDefault()
-    alert("¡Mensaje enviado! Te responderé pronto.")
-    e.target.reset()
-  }
-})
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
+    // Pantalla de carga
     const loadingScreen = document.getElementById('loading-screen');
+    if (loadingScreen) {
+        setTimeout(() => { loadingScreen.classList.add('hidden'); }, 2000);
+    }
 
-    // Le damos un tiempo fijo de 2 segundos para que la animación se vea bien
-    // y luego la ocultamos, sin importar si las imágenes ya cargaron o no.
-    setTimeout(() => {
-        if (loadingScreen) {
-            loadingScreen.classList.add('hidden');
-        }
-    }, 2000); // 2000 milisegundos = 2 segundos
+    // Intentar iniciar Swiper
+    initSwiper();
 });
 
-// Este código es para tus iconos, asegúrate de que también esté
-if (typeof lucide !== 'undefined') {
-    lucide.createIcons();
-}
-
-// Este código es para tu formulario
+// Formulario
 document.addEventListener("submit", (e) => {
     if (e.target.classList.contains("contact-form")) {
         e.preventDefault();
-        alert("¡Mensaje enviado! Te responderé pronto.");
+        alert("¡Mensaje enviado!");
         e.target.reset();
     }
 });
